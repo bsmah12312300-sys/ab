@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التحضير الذكي - 2/2</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f0f4f3; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .logo-header img { width: 180px; display: block; margin: 0 auto; }
+        .logo-header h2 { color: #007672; margin-top: 10px; }
+
+        #reader { width: 100%; max-width: 350px; margin: 0 auto 20px; border-radius: 15px; border: 3px solid #007672; overflow: hidden; }
+        
+        .control-panel { background: #f9f9f9; padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #ddd; }
+        input { padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 150px; text-align: center; font-size: 16px; }
+        
+        button { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; margin: 5px; }
+        .btn-manual { background: #1a73e8; color: white; }
+        .btn-end { background: #d32f2f; color: white; width: 100%; max-width: 300px; font-size: 16px; }
+        .btn-end:disabled { background: #ccc; cursor: not-allowed; }
+
+        h3 { margin-top: 30px; padding: 12px; border-radius: 10px; font-size: 20px; }
+        .title-present { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .title-absent { background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: white; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: center; }
+        
+        .table-present th { background-color: #2e7d32; color: white; }
+        .table-absent th { background-color: #c62828; color: white; }
+
+        .row-present { background-color: #e8f5e9; color: #2e7d32 !important; font-weight: bold; }
+        .row-absent { color: #c62828; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo-header">
+            <img src="https://upload.wikimedia.org/wikipedia/ar/1/11/Logo_of_Ministry_of_Education_%28Saudi_Arabia%29.svg" alt="شعار الوزارة">
+            <h2>نظام التحضير الذكي - الفصل 2/2</h2>
+        </div>
+
+        <div id="reader"></div>
+
+        <div class="control-panel">
+            <input type="text" id="manualId" placeholder="أدخلي رقم الطالبة">
+            <button id="addBtn" class="btn-manual" onclick="addEntryManually()">تحضير يدوي</button>
+            <br>
+            <button id="endBtn" class="btn-end" onclick="finishAttendance()">إنهاء التحضير وإغلاق النظام</button>
+        </div>
+
+        <h3 class="title-present">✅ سجل الحاضرات</h3>
+        <table class="table-present">
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>اسم الطالبة</th>
+                    <th>الوقت</th>
+                </tr>
+            </thead>
+            <tbody id="presentTableBody"></tbody>
+        </table>
+
+        <h3 class="title-absent">سجل الحضور والغياب</h3>
+        <table class="table-absent">
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>اسم الطالبة</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody id="absentTableBody"></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
